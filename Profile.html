@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    /* ---------- General Styles ---------- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: #f4f4f9;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ---------- Sticky Header ---------- */
+    header {
+      background: #333;
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;   /* ✅ stays at top */
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6em;
+    }
+
+    /* ---------- Navigation ---------- */
+    nav {
+      display: flex;
+      gap: 15px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9em;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    /* ---------- Dark Mode Button ---------- */
+    .toggle-btn {
+      margin-left: 15px;
+      padding: 6px 12px;
+      background: #ffd700;
+      color: #333;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9em;
+      font-weight: bold;
+    }
+
+    /* ---------- Hamburger Menu (Mobile) ---------- */
+    .menu-toggle {
+      display: none;
+      font-size: 1.6em;
+      cursor: pointer;
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #444;
+      font-size: 1.8em;
+    }
+
+    /* ---------- About Section ---------- */
+    .about {
+      text-align: center;
+    }
+
+    .about img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 4px solid #333;
+    }
+
+    .about p {
+      max-width: 600px;
+      margin: auto;
+      font-size: 1em;
+    }
+
+    /* ---------- Skills Section ---------- */
+    .skills ul {
+      list-style: none;
+      padding: 0;
+      text-align: center;
+    }
+
+    .skills li {
+      display: inline-block;
+      margin: 10px;
+      background: #333;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ---------- Projects Section ---------- */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s, color 0.3s;
+    }
+
+    .project-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .project-card:hover {
+      transform: scale(1.05);
+    }
+
+    .project-card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #333;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+
+    .project-card a:hover {
+      background: #ffd700;
+      color: #333;
+    }
+
+    /* ---------- Contact Section ---------- */
+    .contact {
+      text-align: center;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin: 8px;
+      padding: 10px 18px;
+      background: #333;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+      font-size: 0.9em;
+    }
+
+    .contact a:hover {
+      background: #ffd700;
+      color: #333;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 0.85em;
+    }
+
+    /* ---------- Dark Mode Styles ---------- */
+    body.dark {
+      background: #121212;
+      color: #e4e4e4;
+    }
+
+    body.dark header {
+      background: #1e1e1e;
+    }
+
+    body.dark nav a {
+      color: #fff;
+    }
+
+    body.dark .skills li {
+      background: #444;
+    }
+
+    body.dark .project-card {
+      background: #1e1e1e;
+      color: #ddd;
+    }
+
+    body.dark .contact a {
+      background: #444;
+    }
+
+    body.dark footer {
+      background: #1e1e1e;
+    }
+
+    /* ---------- Responsive Styles ---------- */
+    @media (max-width: 768px) {
+      nav {
+        display: none; /* hide by default on mobile */
+        flex-direction: column;
+        gap: 10px;
+        background: #333;
+        padding: 15px;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        border-radius: 8px;
+      }
+
+      nav.show {
+        display: flex; /* show when menu is toggled */
+      }
+
+      .menu-toggle {
+        display: block;
+        color: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Your Name</h1>
+
+    <!-- Hamburger menu button (only shows on mobile) -->
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+
+    <nav id="navbar">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Dark mode toggle button -->
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark</button>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <img src="your-photo.jpg" alt="Profile Picture">
+    <p>Hello! I'm a passionate developer who loves building websites and applications. I enjoy learning new technologies and solving real-world problems.</p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <h2>My Skills</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Python</li>
+      <li>SQL</li>
+    </ul>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <img src="project1.jpg" alt="Project 1">
+        <h3>Project One</h3>
+        <p>Short description of your project. Example: A website for online shopping.</p>
+        <a href="#">View Project</a>
+      </div>
+      <div class="project-card">
+        <img src="project2.jpg" alt="Project 2">
+        <h3>Project Two</h3>
+        <p>Short description of your project. Example: A mobile app for task management.</p>
+        <a href="#">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Feel free to reach out via email or social media!</p>
+    <a href="mailto:yourmail@example.com">Email Me</a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+    <a href="https://github.com/yourprofile" target="_blank">GitHub</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Your Name | All Rights Reserved</p>
+  </footer>
+
+  <!-- JS for Dark Mode & Hamburger -->
+  <!--<script>
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+
+      // Save preference
+      if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+        document.querySelector(".toggle-btn").textContent = "☀ Light";
+      } else {
+        localStorage.setItem("theme", "light");
+        document.querySelector(".toggle-btn").textContent = "🌙 Dark";
+      }
+    }
+
+    // Load saved theme
+    window.onload = function() {
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        document.querySelector(".toggle-btn").textContent = "☀ Light";
+      }
+    }
+
+    // Hamburger Menu Toggle
+    function toggleMenu() {
+      document.getElementById("navbar").classList.toggle("show");
+    }
+  </script> -->
+
+</body>
+</html>
